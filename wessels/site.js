@@ -11,7 +11,6 @@
     drain: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/>',
     geyserInstall: '<rect x="6" y="2" width="12" height="20" rx="3"/><circle cx="12" cy="9" r="2.4"/><path d="M9 16h6"/>',
     geyserRepair: '<path d="M14.7 6.3a4 4 0 0 0 5 5l-7.9 7.9a2.1 2.1 0 0 1-3-3l7.9-7.9a4 4 0 0 0-2 2Z"/><path d="m9 9-3 3"/>',
-    leak: '<path d="M12 3c-3.5 4.2-6 7.2-6 10.5a6 6 0 0 0 12 0C18 10.2 15.5 7.2 12 3Z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/>',
     bath: '<path d="M4 12V6a2 2 0 0 1 2-2 2 2 0 0 1 2 2"/><path d="M2 12h20v3a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/><path d="M6 19v2M18 19v2"/>',
     kitchen: '<path d="M9 3v6M6 3v6a3 3 0 0 0 3 3v9M15 3c-1.5 0-2 2-2 4s.5 4 2 4v9"/>',
     pressure: '<circle cx="7" cy="17" r="3"/><path d="M10 14 21 3"/><path d="M16 3h5v5"/>',
@@ -34,7 +33,6 @@
     ["drain", "Blocked Drains", "High-pressure jetting and rodding to clear stubborn blockages for good."],
     ["geyserInstall", "Geyser Installations", "Supply and install of new geysers — electric, solar and heat pump."],
     ["geyserRepair", "Geyser Repairs", "Element, thermostat and valve repairs to get hot water flowing again."],
-    ["leak", "Leak Detection", "Non-invasive acoustic detection to pinpoint hidden leaks accurately."],
     ["bath", "Bathroom Renovations", "Full bathroom plumbing and finishes, project-managed end to end."],
     ["kitchen", "Kitchen Renovations", "Sinks, mixers and waste plumbing fitted to a clean, modern standard."],
     ["pressure", "Pressure Washing", "Driveways, paving and exteriors cleaned with commercial equipment."],
@@ -47,33 +45,37 @@
     ["coc", "COC Certificates", "Inspections and valid Certificates of Compliance for sales & insurance."],
   ];
 
-  /* ---------- Projects ---------- */
+  /* ---------- Projects (real jobs) ---------- */
   const projects = [
-    ["Residential", "Residential Plumbing", "Full re-pipe and fixture upgrade for a family home in Durbanville.", "linear-gradient(135deg,#1a2535 0%,#2b3a52 100%)"],
-    ["Renovation", "Luxury Bathroom Renovation", "Complete plumbing and finishes for an en-suite in Constantia.", "linear-gradient(135deg,#1c2030 0%,#2e2040 100%)"],
-    ["Commercial", "Commercial Installation", "New plumbing infrastructure for a retail fit-out in the CBD.", "linear-gradient(135deg,#0d1a28 0%,#1a3045 100%)"],
-    ["Industrial", "Industrial Maintenance", "Scheduled servicing and compliance for a Paarl manufacturing site.", "linear-gradient(135deg,#181818 0%,#2a2a2a 100%)"],
+    ["Geyser", "Geyser Installation", "150L geyser supplied, installed and re-piped for a home in East London.", "/uploads/6723d05c-2dda-4895-82a7-9903e8dd349e.webp"],
+    ["Geyser", "Geyser Replacement", "Superline dual-element geyser swap-out and full insulation in the Eastern Cape.", "/uploads/d2b2c2c2-eb6e-456e-9ede-c2cde9a61f12.webp"],
+    ["Filtration", "Water Purification", "UV steriliser and triple-stage filtration fitted for clean, safe water.", "/uploads/f2d8528b-9430-4288-96ec-bc483749c153.webp"],
+    ["Water Storage", "JoJo Tank Setup", "Multi-tank rainwater storage installed off the municipal grid in the Eastern Cape.", "/uploads/130385f2-929a-43a5-9f55-54ffc4bb8e3c.webp"],
+    ["Kitchen", "Kitchen Sink & Mixer", "New double-bowl sink and pull-out mixer fitted for a home in East London.", "/uploads/83e893e3-07e3-41f6-ab44-c85d3cca70b9.webp"],
+    ["Kitchen", "Kitchen Installation", "Sink, counter plumbing and waste all connected in a new build.", "/uploads/92143dc1-99bc-4def-8926-2a5ef560c713.webp"],
+    ["Bathroom", "Toilet Installation", "New close-coupled toilet supplied and installed in the Eastern Cape.", "/uploads/69ab6f90-adb5-4736-b589-746714a725dc.webp"],
+    ["Bathroom", "Basin Installation", "Wall-hung basin and trap neatly fitted in a new-build home, East London.", "/uploads/e9cd777e-9c4f-47bd-9087-f8cdc871e550.webp"],
   ];
 
   /* ---------- Testimonials ---------- */
   const testimonials = [
-    [5, "Our geyser burst at 11pm and Wessels had someone here within the hour. Professional, tidy and fairly priced. Lifesavers.", "Annelize van Wyk", "Homeowner · Durbanville"],
-    [5, "They detected a leak two other plumbers missed, fixed it the same day and issued our COC for the sale. Highly recommend.", "Sipho Mthembu", "Seller · Bellville"],
+    [5, "Our geyser burst at 11pm and Wessels had someone here within the hour. Professional, tidy and fairly priced. Lifesavers.", "Annelize van Wyk", "Homeowner · Cape Town"],
+    [5, "Swapped out our old geyser and sorted the COC for the sale, all in a day. Neat work and no surprises on the price.", "Sipho Mthembu", "Seller · East London"],
     [5, "We use Wessels for all our rental properties. Reliable, contactable and the workmanship is consistently excellent.", "Rachel Adams", "Property Manager · Cape Town"],
-    [5, "Installed a JoJo tank and pump setup for us during load-shedding season. Neat work and great advice throughout.", "Pieter Botha", "Homeowner · Stellenbosch"],
-    [5, "Blocked drains sorted in under an hour with no mess left behind. Friendly team and clear pricing upfront.", "Nadia Isaacs", "Homeowner · Southern Suburbs"],
-    [5, "Handled a full bathroom renovation for us — on time, on budget and beautifully finished. Couldn't be happier.", "James Carolissen", "Homeowner · Somerset West"],
+    [5, "Installed a JoJo tank and pump setup for us during load-shedding season. Neat work and great advice throughout.", "Pieter Botha", "Homeowner · Eastern Cape"],
+    [5, "Blocked drains sorted in under an hour with no mess left behind. Friendly team and clear pricing upfront.", "Nadia Isaacs", "Homeowner · East London"],
+    [5, "Handled a full bathroom renovation for us — on time, on budget and beautifully finished. Couldn't be happier.", "James Carolissen", "Homeowner · Eastern Cape"],
   ];
 
   /* ---------- Service areas ---------- */
   const areas = [
-    ["Cape Town", "City Bowl & CBD"],
-    ["Northern Suburbs", "Bellville · Durbanville"],
-    ["Southern Suburbs", "Claremont · Tokai"],
-    ["Atlantic Seaboard", "Sea Point · Camps Bay"],
-    ["Stellenbosch", "& surrounds"],
-    ["Paarl", "& Wellington"],
-    ["Somerset West", "Helderberg"],
+    ["Cape Town", "City Bowl & greater metro"],
+    ["Eastern Cape", "Province-wide call-outs"],
+    ["East London", "& Buffalo City"],
+    ["Gonubie", "& surrounds"],
+    ["Beacon Bay", "& surrounds"],
+    ["King William's Town", "& Bhisho"],
+    ["Mdantsane", "& surrounds"],
     ["Surrounds", "Don't see your area? Ask us"],
   ];
 
@@ -86,7 +88,7 @@
     ["Do you handle geyser and tank installations?", "Yes — we supply and install electric, solar and heat-pump geysers, as well as JoJo tanks, booster pumps and full rainwater harvesting systems."],
     ["Is your workmanship guaranteed?", "Every job is backed by a workmanship guarantee and we only use quality, SABS-approved materials. If something isn't right, we'll come back and make it right."],
     ["Do you work with businesses and body corporates?", "We do. We offer commercial plumbing, scheduled maintenance contracts and compliance servicing for offices, retail, estates and industrial sites."],
-    ["Which areas do you cover?", "We service Cape Town and the surrounding areas including the Northern and Southern Suburbs, Atlantic Seaboard, Stellenbosch, Paarl and Somerset West. Not sure if you're covered? Just ask."],
+    ["Which areas do you cover?", "We service Cape Town, the Eastern Cape and East London, along with the surrounding towns. Not sure if you're covered? Just ask — we travel to the job."],
   ];
 
   /* ---------- Render ---------- */
@@ -107,7 +109,7 @@
   projects.forEach((p, i) => {
     pGrid.appendChild(el(
       '<article class="proj reveal" data-delay="' + ((i % 2) + 1) + '">' +
-        '<div class="proj__bg" style="position:absolute;inset:0;background:' + p[3] + ';"></div>' +
+        '<image-slot id="proj-' + (i + 1) + '" src="' + p[3] + '" fit="cover" placeholder="Project photo"></image-slot>' +
         '<div class="proj__overlay">' +
           '<span class="proj__tag">' + p[0] + '</span>' +
           '<h3>' + p[1] + '</h3><p>' + p[2] + '</p>' +
