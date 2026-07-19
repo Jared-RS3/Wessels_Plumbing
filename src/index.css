@@ -56,15 +56,6 @@ body {
   position: relative;
 }
 
-/* Grain / concrete texture overlay (toggle via html.grain) */
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
-  transition: opacity .4s;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
-}
-html.grain body::before { opacity: .04; }
-
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; cursor: pointer; border: none; background: none; }
@@ -73,7 +64,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 /* ---------- Layout ---------- */
 .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 30px; }
 .section { padding: 96px 0; position: relative; }
-.section + .section, .section--ruled { border-top: var(--rule) solid var(--line-2); }
+.section + .section { border-top: var(--rule) solid var(--line-2); }
 
 /* ---------- Type ---------- */
 h1,h2,h3,h4 { font-family: var(--font-head); font-weight: 800; line-height: 1.04; letter-spacing: var(--head-ls); color: var(--text); }
@@ -95,15 +86,11 @@ h1,h2,h3,h4 { font-family: var(--font-head); font-weight: 800; line-height: 1.04
   color: var(--accent);
 }
 .eyebrow::before { content: ""; width: 26px; height: 3px; background: var(--accent); }
-.eyebrow--num::before { content: none; }
 
 /* Section head — LEFT aligned, editorial (kills the centered-SaaS look) */
 .section-head { max-width: 760px; margin: 0 0 56px; position: relative; }
 .section-head .h2 { margin-top: 16px; }
 .section-head .lead { margin-top: 16px; max-width: 620px; }
-.section-head--center { margin-left: auto; margin-right: auto; text-align: center; }
-.section-head--center .eyebrow { justify-content: center; }
-.section-head--center .lead { margin-left: auto; margin-right: auto; }
 
 /* ---------- Buttons — solid, pressable, no glow ---------- */
 .btn {
@@ -116,16 +103,8 @@ h1,h2,h3,h4 { font-family: var(--font-head); font-weight: 800; line-height: 1.04
 .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 3px 0 0 var(--accent-700); }
 .btn-primary:hover { background: var(--accent-700); }
 .btn-primary:active { transform: translateY(3px); box-shadow: 0 0 0 0 var(--accent-700); }
-.btn-dark { background: var(--ink); color: #fff; box-shadow: 0 3px 0 0 #000; }
-.btn-dark:hover { background: var(--ink-2); }
-.btn-dark:active { transform: translateY(3px); box-shadow: none; }
-.btn-line { background: transparent; color: var(--text); border: 2px solid var(--line-strong); }
-.btn-line:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 .btn-ghost { background: rgba(255,255,255,.08); color: #fff; border: 2px solid rgba(255,255,255,.28); }
 .btn-ghost:hover { background: rgba(255,255,255,.16); }
-.btn-wa { background: #1FA855; color: #fff; box-shadow: 0 3px 0 0 #157a3c; }
-.btn-wa:hover { background: #178f47; }
-.btn-wa:active { transform: translateY(3px); box-shadow: none; }
 .btn-lg { padding: 18px 30px; font-size: 1rem; }
 .btn-block { width: 100%; }
 
@@ -221,10 +200,6 @@ h1,h2,h3,h4 { font-family: var(--font-head); font-weight: 800; line-height: 1.04
 .qnote { font-size: .82rem; color: rgba(255,255,255,.55); text-align: center; margin-top: 2px; }
 .qnote a { color: #fff; font-weight: 700; border-bottom: 1px solid var(--accent); }
 .qnote a:hover { color: var(--accent); }
-.hero__scroll { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 3; color: rgba(255,255,255,.45); display: flex; flex-direction: column; align-items: center; gap: 7px; font-family: var(--font-head); font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; }
-.hero__scroll .mouse { width: 22px; height: 36px; border: 2px solid rgba(255,255,255,.35); border-radius: 11px; position: relative; }
-.hero__scroll .mouse::after { content: ""; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: 3px; height: 7px; border-radius: 2px; background: rgba(255,255,255,.6); animation: scrolldot 1.8s infinite; }
-@keyframes scrolldot { 0%{opacity:0;transform:translate(-50%,0);} 30%{opacity:1;} 60%{opacity:1;transform:translate(-50%,9px);} 100%{opacity:0;transform:translate(-50%,12px);} }
 
 /* ---------- Services — work catalogue grid ---------- */
 .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line-2); background: var(--line-2); counter-reset: svc; }
@@ -393,15 +368,28 @@ h1,h2,h3,h4 { font-family: var(--font-head); font-weight: 800; line-height: 1.04
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1 !important; transform: none !important; }
   html { scroll-behavior: auto; }
-  .hero__scroll, .fab--call::after, .call-card .pulse-ring::after, .call-card .pulse-ring::before, .hero__form .ec .dot { animation: none; }
+  .fab--call::after, .call-card .pulse-ring::after, .call-card .pulse-ring::before, .hero__form .ec .dot { animation: none; }
 }
 
-image-slot { --slot-bg: var(--paper-2); border-radius: var(--radius); overflow: hidden; }
+/* ---------- Photos ---------- */
+/* Photos render as <img class="photo">; these give the hero/why/project
+   images their cover-fit and gritty grayscale treatment. */
+.photo { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* Photo treatment tweak: full colour overrides the gritty grayscale */
-html.color-photos .hero__bg image-slot,
-html.color-photos .why-media image-slot,
-html.color-photos .proj image-slot { filter: none; }
+.hero__bg .photo {
+  position: absolute; inset: -8% 0; width: 100%; height: 116%;
+  filter: grayscale(.25) contrast(1.05); will-change: transform;
+}
+.why-media .photo {
+  height: 580px; border-radius: var(--radius); border: 1px solid var(--line-2);
+  filter: grayscale(.15) contrast(1.03);
+}
+.proj .photo {
+  position: absolute; inset: 0; transition: transform .55s var(--ease);
+  filter: grayscale(.3) contrast(1.05);
+}
+.proj:hover .photo { transform: scale(1.06); }
+@media (max-width: 1024px) { .why-media .photo { height: 420px; } }
 
 /* ---------- Toast ---------- */
 .toast { position: fixed; left: 50%; bottom: 28px; translate: -50% 120px; z-index: 200; background: var(--ink); color: #fff; padding: 15px 22px; border-radius: var(--radius); border: 1px solid var(--accent); font-family: var(--font-head); font-weight: 700; font-size: .95rem; display: flex; align-items: center; gap: 10px; opacity: 0; transition: opacity .3s, translate .4s var(--ease); pointer-events: none; }
