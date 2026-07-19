@@ -13,7 +13,7 @@ export default function Nav({ menuOpen, onToggleMenu }) {
             <Icon name="drop" strokeWidth="2" />
           </span>
           <span>
-            Wessels Plumbing<small>On the tools since 2020</small>
+            Wessels Plumbing<small>On the tools since 2023</small>
           </span>
         </a>
 

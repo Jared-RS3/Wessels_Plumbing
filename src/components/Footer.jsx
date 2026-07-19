@@ -18,7 +18,7 @@ export default function Footer() {
               <span>Wessels Plumbing</span>
             </a>
             <p className="footer__about">
-              On the tools since 2020, serving Cape Town, the Eastern Cape and East London. Burst pipes, geysers, drains, renovations and COC certificates — done properly, day or night.
+              On the tools since 2023, serving Cape Town, the Eastern Cape and East London. Burst pipes, geysers, drains, renovations and COC certificates — done properly, day or night.
             </p>
             <div className="footer__social">
               <a href="#" aria-label="Facebook"><Icon name="facebook" /></a>

@@ -47,7 +47,7 @@ export default function Hero({ onQuoteSubmitted }) {
         <div className="hero__inner">
           <div className="hero__main">
             <span className="hero__badge reveal in">
-              <span className="tag">EST. 2020</span> Cape Town, Eastern Cape &amp; East London · 3 years on the tools
+              <span className="tag">EST. 2023</span> Cape Town, Eastern Cape &amp; East London · 3 years on the tools
             </span>
             <h1 className="display reveal in text-balance" data-delay="1">
               Burst pipes.<br />Blocked drains.<br /><span className="u">Sorted fast.</span>
