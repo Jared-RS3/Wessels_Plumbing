@@ -56,7 +56,7 @@ export const CONSENT_TEXT =
 /* The face of the business — shown in the "Meet the owner" band directly
    under the hero. TODO: replace `name` with the owner's real name. */
 export const OWNER = {
-  name: '[Owner name]',
+  name: 'Glynn Wessels',
   title: 'Founder & Lead Plumber',
   photo: '/uploads/Owner.webp',
   blurb:
