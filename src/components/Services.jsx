@@ -9,7 +9,7 @@ export default function Services() {
           <span className="eyebrow">What We Do</span>
           <h2 className="h2" style={{ marginTop: 16 }}>Plumbing Services, A&nbsp;to&nbsp;Z</h2>
           <p className="lead">
-            From a 2am burst pipe to a full bathroom strip-out — if it carries water, we work on it. Pick a job, or just pick up the phone.
+            From a 2am burst pipe to a full bathroom strip out. If it carries water, we work on it. Pick a job, or just pick up the phone.
           </p>
         </div>
         <div className="services-grid" id="servicesGrid">

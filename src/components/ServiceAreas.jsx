@@ -9,7 +9,7 @@ export default function ServiceAreas() {
           <span className="eyebrow">Where We Work</span>
           <h2 className="h2" style={{ marginTop: 16 }}>Areas We Cover</h2>
           <p className="lead">
-            From Cape Town through to the Eastern Cape and East London — we cover a wide stretch and travel to the job.
+            From Cape Town through to the Eastern Cape and East London. We cover a wide stretch and travel to the job.
           </p>
         </div>
         <div className="areas-grid" id="areasGrid">

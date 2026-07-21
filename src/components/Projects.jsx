@@ -8,7 +8,7 @@ export default function Projects() {
           <span className="eyebrow">Recent Jobs</span>
           <h2 className="h2" style={{ marginTop: 16 }}>On The Tools</h2>
           <p className="lead">
-            A few of the jobs we've wrapped recently — homes, businesses and industrial sites across Cape Town and the Eastern Cape.
+            A few of the jobs we've wrapped recently: homes, businesses and industrial sites across Cape Town and the Eastern Cape.
           </p>
         </div>
         <div className="proj-grid" id="projGrid">

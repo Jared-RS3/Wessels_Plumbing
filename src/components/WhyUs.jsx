@@ -9,7 +9,7 @@ export default function WhyUs() {
           <div className="why-media reveal">
             <img className="photo" src="/uploads/f7db5f0d-f830-412f-aebb-602db1374adc.webp" alt="Plumber at work" />
             <div className="why-media__badge">
-              <div className="num">3</div>
+              <div className="num">6</div>
               <div className="lbl"><b>Years</b> on the tools across the<br />Cape &amp; Eastern Cape</div>
             </div>
           </div>
@@ -19,7 +19,7 @@ export default function WhyUs() {
               Old-school graft. Done right, first time.
             </h2>
             <p className="lead reveal" data-delay="1">
-              No call centres, no apprentices left to figure it out. You get a registered plumber, a tidy job site, and work that holds — backed in writing.
+              No call centres, no apprentices left to figure it out. You get a registered plumber, a tidy job site, and work that holds, backed in writing.
             </p>
             <div className="why-list">
               {whyItems.map((item, i) => (

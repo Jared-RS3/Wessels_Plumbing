@@ -9,7 +9,7 @@ export default function HowItWorks() {
           <span className="eyebrow">How We Work</span>
           <h2 className="h2" style={{ marginTop: 16 }}>Three Steps. No Run-Around.</h2>
           <p className="lead">
-            From the first call to the final fix — straight-talking, on time, and tidy when we leave.
+            From the first call to the final fix. Straight talking, on time, and tidy when we leave.
           </p>
         </div>
         <div className="steps">

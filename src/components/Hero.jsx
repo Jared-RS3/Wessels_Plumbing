@@ -37,7 +37,7 @@ export default function Hero({ onQuoteSubmitted }) {
       <div className="hero__bg" ref={bgRef} id="heroBg">
         <img
           className="photo"
-          src="/uploads/timur-shakerzianov-wzIjLL4KB-4-unsplash.jpg"
+          src="/uploads/timur-shakerzianov-wzIjLL4KB-4-unsplash.webp"
           alt="Plumber at work"
         />
       </div>
@@ -87,7 +87,7 @@ export default function Hero({ onQuoteSubmitted }) {
           </div>
           <div className="hero__form reveal in" data-delay="2">
             <span className="ec"><span className="dot" /> Request Service &amp; Quote</span>
-            <span className="lbl">Tell us what's wrong — we'll call you back, fast</span>
+            <span className="lbl">Tell us what's wrong and we'll call you back, fast</span>
             <QuoteForm onSubmitted={onQuoteSubmitted} />
           </div>
         </div>

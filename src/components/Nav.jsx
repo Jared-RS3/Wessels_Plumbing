@@ -2,13 +2,17 @@ import Icon from './Icon.jsx'
 import { useScrolledNav } from '../hooks/useScrolledNav.js'
 import { navLinks, PHONE_DISPLAY, PHONE_TEL } from '../data.js'
 
-export default function Nav({ menuOpen, onToggleMenu }) {
+/* `linkPrefix` is "/" on standalone pages (e.g. the privacy policy) so the
+   in-page anchors point back at the home page instead of dead-ending.
+   `solid` forces the dark bar on pages that open on a light background —
+   the transparent state only reads against the dark hero. */
+export default function Nav({ menuOpen, onToggleMenu, linkPrefix = '', solid = false }) {
   const scrolled = useScrolledNav()
 
   return (
-    <header className={`nav${scrolled ? ' scrolled' : ''}`} id="nav">
+    <header className={`nav${scrolled || solid ? ' scrolled' : ''}`} id="nav">
       <div className="container nav__inner">
-        <a href="#top" className="brand" aria-label="Wessels Plumbing home">
+        <a href={`${linkPrefix}#top`} className="brand" aria-label="Wessels Plumbing home">
           <span className="brand__mark">
             <Icon name="drop" strokeWidth="2" />
           </span>
@@ -19,7 +23,7 @@ export default function Nav({ menuOpen, onToggleMenu }) {
 
         <nav className="nav__links" aria-label="Primary">
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href}>{l.label}</a>
+            <a key={l.href} href={`${linkPrefix}${l.href}`}>{l.label}</a>
           ))}
         </nav>
 

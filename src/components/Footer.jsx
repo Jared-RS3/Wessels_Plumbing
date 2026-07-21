@@ -1,24 +1,26 @@
 import Icon from './Icon.jsx'
 import {
+  COMPANY,
   footerServices,
   footerCompany,
   PHONE_DISPLAY,
   PHONE_TEL,
   WHATSAPP,
+  EMAIL,
 } from '../data.js'
 
-export default function Footer() {
+export default function Footer({ linkPrefix = '' }) {
   return (
     <footer className="footer" data-screen-label="Footer">
       <div className="container">
         <div className="footer__grid">
           <div>
-            <a href="#top" className="brand">
+            <a href={`${linkPrefix}#top`} className="brand">
               <span className="brand__mark"><Icon name="drop" strokeWidth="2" /></span>
               <span>Wessels Plumbing</span>
             </a>
             <p className="footer__about">
-              On the tools since 2020, serving Cape Town, the Eastern Cape and East London. Burst pipes, geysers, drains, renovations and COC certificates — done properly, day or night.
+              On the tools since 2020, serving Cape Town, the Eastern Cape and East London. Burst pipes, geysers, drains, renovations and COC certificates, done properly, day or night.
             </p>
             <div className="footer__social">
               <a href="#" aria-label="Facebook"><Icon name="facebook" /></a>
@@ -31,7 +33,7 @@ export default function Footer() {
             <h5>Services</h5>
             <div className="footer__links">
               {footerServices.map((s) => (
-                <a href="#services" key={s}>{s}</a>
+                <a href={`${linkPrefix}#services`} key={s}>{s}</a>
               ))}
             </div>
           </div>
@@ -40,7 +42,7 @@ export default function Footer() {
             <h5>Company</h5>
             <div className="footer__links">
               {footerCompany.map((c) => (
-                <a href={c.href} key={c.label}>{c.label}</a>
+                <a href={`${linkPrefix}${c.href}`} key={c.label}>{c.label}</a>
               ))}
             </div>
           </div>
@@ -54,11 +56,11 @@ export default function Footer() {
               </li>
               <li>
                 <Icon name="mail" strokeWidth="2" />
-                <a href="mailto:wesselsplumbing@gmail.com">wesselsplumbing@gmail.com</a>
+                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               </li>
               <li>
                 <Icon name="clock" strokeWidth="2" />
-                <span>Mon–Sun · 24/7 Emergency Cover</span>
+                <span>Mon to Sun · 24/7 Emergency Cover</span>
               </li>
               <li>
                 <Icon name="pin" strokeWidth="2" />
@@ -69,11 +71,10 @@ export default function Footer() {
         </div>
 
         <div className="footer__bottom">
-          <span>© 2026 Wessels Plumbing. All rights reserved. · PIRB &amp; IOPSA Registered.</span>
-          <div className="legal">
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-            <a href="#quote">Get a Quote</a>
+          <span>© 2026 {COMPANY.legalName}. All rights reserved. · City Of Cape Town Registered.</span>
+          <div className="footer__legal">
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href={`${linkPrefix}#quote`}>Get a Quote</a>
           </div>
         </div>
       </div>

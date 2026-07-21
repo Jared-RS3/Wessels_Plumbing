@@ -1,12 +1,59 @@
 import { useState } from 'react'
-import { serviceOptions, PHONE_DISPLAY, PHONE_TEL } from '../data.js'
+import {
+  serviceOptions,
+  PHONE_DISPLAY,
+  PHONE_TEL,
+  AIRTABLE_FORM_URL,
+  CONSENT_TEXT,
+} from '../data.js'
 
-const EMPTY = { service: '', name: '', phone: '', suburb: '' }
+const EMPTY = { service: '', name: '', phone: '', suburb: '', consent: false }
+
+/* The note that sits under either form. POPIA s18 says a person must be told
+   who is collecting their information and what it will be used for at the point
+   of collection, so the notice has to be on the form itself, not only on the
+   privacy policy page. */
+function CollectionNotice() {
+  return (
+    <p className="qnote qnote--legal">
+      We use these details only to call you back and quote on the job. We never
+      sell them or send marketing you did not ask for. See our{' '}
+      <a href="/privacy-policy">Privacy Policy</a>.
+    </p>
+  )
+}
+
+/* Once an Airtable form URL is configured in data.js the embed replaces the
+   built-in form. The consent checkbox and the privacy link then have to live
+   inside the Airtable form as well, because the submission happens inside the
+   iframe and this page never sees it. */
+function AirtableForm() {
+  return (
+    <>
+      <iframe
+        className="qform__embed"
+        src={AIRTABLE_FORM_URL}
+        title="Request a plumbing quote"
+        loading="lazy"
+        referrerPolicy="no-referrer"
+      />
+      <CollectionNotice />
+      <p className="qnote">
+        Or call <a href={PHONE_TEL}>{PHONE_DISPLAY}</a>. A plumber answers, day or night.
+      </p>
+    </>
+  )
+}
 
 export default function QuoteForm({ onSubmitted }) {
   const [form, setForm] = useState(EMPTY)
 
-  const update = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
+  if (AIRTABLE_FORM_URL) return <AirtableForm />
+
+  const update = (e) => {
+    const { name, type, value, checked } = e.target
+    setForm((f) => ({ ...f, [name]: type === 'checkbox' ? checked : value }))
+  }
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -40,9 +87,16 @@ export default function QuoteForm({ onSubmitted }) {
         <span>Suburb</span>
         <input name="suburb" type="text" placeholder="e.g. Durbanville" value={form.suburb} onChange={update} required />
       </label>
+      {/* Consent is opt in and unticked by default, as POPIA s1 requires it to
+          be voluntary, specific and informed. */}
+      <label className="qconsent">
+        <input name="consent" type="checkbox" checked={form.consent} onChange={update} required />
+        <span>{CONSENT_TEXT}</span>
+      </label>
       <button type="submit" className="btn btn-primary btn-lg btn-block">Get My Quote</button>
+      <CollectionNotice />
       <p className="qnote">
-        Or call <a href={PHONE_TEL}>{PHONE_DISPLAY}</a> — a plumber answers, day or night.
+        Or call <a href={PHONE_TEL}>{PHONE_DISPLAY}</a>. A plumber answers, day or night.
       </p>
     </form>
   )

@@ -12,7 +12,7 @@ export default function Testimonials() {
           <span className="eyebrow">Straight From Customers</span>
           <h2 className="h2" style={{ marginTop: 16 }}>What Cape Town Says</h2>
           <p className="lead">
-            No edited marketing fluff — real words from real jobs across the Cape and Eastern Cape.
+            No edited marketing fluff. Real words from real jobs across the Cape and Eastern Cape.
           </p>
         </div>
         <div className="testi-grid" id="testiGrid">

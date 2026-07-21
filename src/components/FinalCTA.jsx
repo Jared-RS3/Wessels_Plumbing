@@ -12,7 +12,7 @@ export default function FinalCTA() {
               Need a plumber you can actually trust?
             </h2>
             <p className="text-pretty">
-              No call-out fee to get a quote. No pushy upsells. Just a straight price and a job done right — book Wessels today.
+              No call-out fee to get a quote. No pushy upsells. Just a straight price and a job done right. Book Wessels today.
             </p>
           </div>
           <div className="btn-cluster">

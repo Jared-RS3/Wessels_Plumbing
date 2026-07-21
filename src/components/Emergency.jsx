@@ -11,7 +11,7 @@ export default function Emergency() {
           <span className="eyebrow">Burst pipe? Geyser gone?</span>
           <h2 style={{ marginTop: 14 }}>Plumbing Emergency?</h2>
           <p>
-            Water doesn't wait — and neither do we. A real plumber answers day or night, 365 days a year, and rolls out fully stocked to stop the damage before it spreads.
+            Water doesn't wait, and neither do we. A real plumber answers day or night, 365 days a year, and rolls out fully stocked to stop the damage before it spreads.
           </p>
           <div className="emergency__badges">
             {badges.map((b) => (
