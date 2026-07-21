@@ -14,7 +14,18 @@ export default function Projects() {
         <div className="proj-grid" id="projGrid">
           {projects.map((p, i) => (
             <article className="proj reveal" data-delay={(i % 2) + 1} key={p.title}>
-              <img className="photo" src={p.img} alt={p.title} />
+              {/* The body copy already describes the job and where it was, which
+                  is exactly what image search wants — better than repeating the
+                  heading, which sits right next to the photo anyway. Every one
+                  of these is below the fold, so none of them should block the
+                  first paint. */}
+              <img
+                className="photo"
+                src={p.img}
+                alt={`${p.title} — ${p.body}`}
+                loading="lazy"
+                decoding="async"
+              />
               <div className="proj__overlay">
                 <span className="proj__tag">{p.tag}</span>
                 <h3>{p.title}</h3>

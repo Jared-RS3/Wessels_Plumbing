@@ -7,7 +7,13 @@ export default function WhyUs() {
       <div className="container">
         <div className="why-grid">
           <div className="why-media reveal">
-            <img className="photo" src="/uploads/f7db5f0d-f830-412f-aebb-602db1374adc.webp" alt="Plumber at work" />
+            <img
+              className="photo"
+              src="/uploads/f7db5f0d-f830-412f-aebb-602db1374adc.webp"
+              alt="Wessels Plumbing plumber on a call-out in the Eastern Cape"
+              loading="lazy"
+              decoding="async"
+            />
             <div className="why-media__badge">
               <div className="num">6</div>
               <div className="lbl"><b>Years</b> on the tools across the<br />Cape &amp; Eastern Cape</div>

@@ -35,10 +35,15 @@ export default function Hero({ onQuoteSubmitted }) {
   return (
     <section className="hero" data-screen-label="Hero">
       <div className="hero__bg" ref={bgRef} id="heroBg">
+        {/* The largest element on screen, so it is the Largest Contentful Paint
+            the Core Web Vitals score is measured against. Eager + high priority
+            tells the browser to start it before the rest of the page. */}
         <img
           className="photo"
           src="/uploads/timur-shakerzianov-wzIjLL4KB-4-unsplash.webp"
-          alt="Plumber at work"
+          alt="Wessels Plumbing plumber working on a pipe repair"
+          fetchPriority="high"
+          decoding="async"
         />
       </div>
       <div className="hero__overlay" />

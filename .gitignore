@@ -3,3 +3,9 @@ dist
 dist-ssr
 *.local
 .vite
+.env.example
+.env
+
+# Brand fonts downloaded by scripts/make-og-image.py, cached so the card can be
+# regenerated offline. Build output, not source.
+scripts/.fonts/

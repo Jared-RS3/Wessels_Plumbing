@@ -20,21 +20,33 @@ export const COMPANY = {
   status: 'a private company registered in South Africa',
   regNumber: '',      // CIPC registration number, e.g. '2020/123456/07'
   vatNumber: '',      // only if the company is VAT registered
-  address: '',        // registered / physical address for legal notices
+  address: 'South Africa',        // registered / physical address for legal notices
   infoOfficer: '',    // full name of the registered Information Officer
 }
 
 /* Shown at the top of the privacy policy. Bump this whenever the policy changes. */
 export const LAST_UPDATED = '21 July 2026'
 
-/* Airtable quote form. Paste the "Share form" embed URL here (it ends in
-   /embed/...) and the site swaps the built-in form for the Airtable one.
+/* Airtable quote form — the "Share form" embed URL, which swaps the built-in
+   form for the Airtable one. Set it to '' to go back to the built-in form.
+
+   It lives in the source rather than an env var on purpose: it is a public
+   share link, not a secret, and Vite inlines it into the client bundle either
+   way, so hiding it buys nothing. Keeping it here means a fresh clone and a
+   Netlify build both work with no extra setup. VITE_AIRTABLE_FORM_URL still
+   overrides it if you ever need to point a branch at a different form.
+
    Before going live the Airtable form itself must carry:
      1. a required consent checkbox (see CONSENT_TEXT below),
      2. a visible link to /privacy-policy, and
      3. no fields beyond what is needed to quote the job.
-   Leave this empty to keep using the built-in form. */
-export const AIRTABLE_FORM_URL = ''
+
+   The optional chain matters because src/seo.js imports this file from Node at
+   build time (see vite-plugin-seo.js), where `import.meta.env` does not exist. */
+export const AIRTABLE_FORM_URL = (
+  import.meta.env?.VITE_AIRTABLE_FORM_URL ||
+  'https://airtable.com/embed/appYQPUKRgbEP4MUx/pagbLiXeUqL2qx1vg/form'
+).trim()
 
 /* Single source of truth for the wording next to the consent checkbox, so the
    built-in form and the Airtable form can say exactly the same thing. */

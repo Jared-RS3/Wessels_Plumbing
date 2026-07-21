@@ -19,6 +19,7 @@ import StickyBar from './components/StickyBar.jsx'
 import Toast from './components/Toast.jsx'
 import { useReveal } from './hooks/useReveal.js'
 import { useToast } from './hooks/useToast.js'
+import { useSeo } from './hooks/useSeo.js'
 
 /* Standalone pages live at their own path. Netlify rewrites every unknown
    path to index.html (see netlify.toml), and Vite's dev server does the same,
@@ -35,6 +36,11 @@ export default function App() {
 
   // Wire up the scroll-reveal observer once the whole tree is mounted.
   useReveal([path])
+
+  /* Keeps <head> in step with the page being rendered. The build already bakes
+     the correct tags into each HTML file, so this is belt-and-braces for
+     anything that reads the head after JavaScript has run. */
+  useSeo(path)
 
   // Lock body scroll while the mobile menu is open.
   useEffect(() => {

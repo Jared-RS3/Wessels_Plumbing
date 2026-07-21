@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "seo:check": "node scripts/check-seo.mjs",
+    "og": "python3 scripts/make-og-image.py",
+    "icons": "python3 scripts/make-icons.py"
   },
   "dependencies": {
     "react": "^18.3.1",

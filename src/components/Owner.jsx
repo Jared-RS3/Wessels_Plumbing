@@ -13,6 +13,8 @@ export default function Owner() {
               alt={`${OWNER.name}, ${OWNER.title} at Wessels Plumbing`}
               width="1254"
               height="1254"
+              loading="lazy"
+              decoding="async"
             />
             <div className="owner-media__badge">
               <span className="owner-media__name">{OWNER.name}</span>
