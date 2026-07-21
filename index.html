@@ -16,6 +16,14 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- The Airtable quote form is an iframe inside the hero, so it is above the
+     fold, but React only creates it after the bundle has parsed. Opening the
+     DNS/TLS connections here means the iframe request goes out on an already
+     warm connection instead of paying ~2 round trips at that point.
+     static.airtable.com serves the form's own JS/CSS. -->
+<link rel="preconnect" href="https://airtable.com">
+<link rel="preconnect" href="https://static.airtable.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Anton&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
