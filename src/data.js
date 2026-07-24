@@ -60,7 +60,7 @@ export const OWNER = {
   title: 'Founder & Lead Plumber',
   photo: '/uploads/Owner.webp',
   blurb:
-    "I started Wessels Plumbing in 2020 with one van and a simple rule: turn up when you say you will, quote before you start, and leave the place cleaner than you found it. Six years later I'm still on the tools, so when you call, you're speaking to the person who's accountable for the work.",
+    "I started Wessels Plumbing in 2023 with one van and a simple rule: turn up when you say you will, quote before you start, and leave the place cleaner than you found it. Six years later I'm still on the tools, so when you call, you're speaking to the person who's accountable for the work.",
   points: [
     { icon: 'phone', title: 'I answer the phone', body: "No call centre and no switchboard. You get me or one of my plumbers, day or night." },
     { icon: 'shield', title: 'My name is on every job', body: 'Backed in writing. If the work is not right, I come back and sort it myself.' },
