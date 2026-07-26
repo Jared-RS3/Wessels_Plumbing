@@ -105,9 +105,9 @@ export const projects = [
 ]
 
 export const testimonials = [
-  { stars: 5, quote: 'Our geyser burst at 11pm and Wessels had someone here within the hour. Professional, tidy and fairly priced. Lifesavers.', name: 'Annelize van Wyk', role: 'Homeowner · Cape Town' },
+  { stars: 5, quote: 'Our geyser burst at 11pm and Wessels Plumbing had someone here within the hour. Professional, tidy and fairly priced. Lifesavers.', name: 'Annelize van Wyk', role: 'Homeowner · Cape Town' },
   { stars: 5, quote: 'Swapped out our old geyser and sorted the COC for the sale, all in a day. Neat work and no surprises on the price.', name: 'Sipho Mthembu', role: 'Seller · East London' },
-  { stars: 5, quote: 'We use Wessels for all our rental properties. Reliable, contactable and the workmanship is consistently excellent.', name: 'Rachel Adams', role: 'Property Manager · Cape Town' },
+  { stars: 5, quote: 'We use Wessels Plumbing for all our rental properties. Reliable, contactable and the workmanship is consistently excellent.', name: 'Rachel Adams', role: 'Property Manager · Cape Town' },
   { stars: 5, quote: 'Installed a JoJo tank and pump setup for us during load-shedding season. Neat work and great advice throughout.', name: 'Pieter Botha', role: 'Homeowner · Eastern Cape' },
   { stars: 5, quote: 'Blocked drains sorted in under an hour with no mess left behind. Friendly team and clear pricing upfront.', name: 'Nadia Isaacs', role: 'Homeowner · East London' },
   { stars: 5, quote: 'Handled a full bathroom renovation for us. On time, on budget and beautifully finished. Couldn\'t be happier.', name: 'James Carolissen', role: 'Homeowner · Eastern Cape' },
